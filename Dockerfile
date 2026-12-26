@@ -6,11 +6,13 @@ COPY frontend/index.html frontend/vite.config.js ./
 COPY frontend/src ./src
 RUN npm run build
 
-FROM eclipse-temurin:21-jdk AS server
+FROM maven:3.9-eclipse-temurin-21 AS server
 WORKDIR /app
 COPY backend/ ./
 COPY --from=client /ui/dist/ src/main/resources/static/
-RUN sh mvnw -B package
+# Shared build networks can hit Maven Central download limits.
+RUN printf '%s' '<settings><mirrors><mirror><id>google-central</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2/</url></mirror></mirrors></settings>' > /tmp/central.xml \
+    && (mvn -B -ntp -s /tmp/central.xml package || mvn -B -ntp -U package)
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
