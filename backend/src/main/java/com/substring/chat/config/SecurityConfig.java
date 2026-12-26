@@ -50,7 +50,7 @@ public class SecurityConfig {
         return http.csrf(c -> c.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a.requestMatchers("/api/v1/auth/login", "/api/v1/auth/register",
-                    "/chat", "/error").permitAll().anyRequest().authenticated())
+                    "/chat", "/error", "/", "/index.html", "/assets/**").permitAll().anyRequest().authenticated())
             .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults())).build();
     }
 }

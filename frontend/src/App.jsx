@@ -110,7 +110,8 @@ function Access({ onSuccess, notice }) {
           {signup && (
             <p className="hint">
               Use 3–24 letters, numbers or underscores for your username.
-              Passwords need 10 characters or more.
+              Passwords need 10 characters or more. Use a unique demo password.
+                Anyone who joins a room can read its history. Avoid personal details.
             </p>
           )}
           {(error || notice) && <p role="alert">{error || notice}</p>}

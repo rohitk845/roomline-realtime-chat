@@ -1,0 +1,16 @@
+**
+!backend/
+!backend/mvnw
+!backend/.mvn/
+!backend/.mvn/wrapper/
+!backend/.mvn/wrapper/maven-wrapper.properties
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+!frontend/
+!frontend/package*.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/src/
+!frontend/src/**
+**/.env*

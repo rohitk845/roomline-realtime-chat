@@ -26,6 +26,7 @@ import org.springframework.web.socket.messaging.SessionDisconnectEvent;
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     private final ChatService chat;
+    private final DemoBudget frames = new DemoBudget(240);
     private final JwtDecoder decoder;
     private final String origin;
     private final Map<String, Instant> expiry = new ConcurrentHashMap<>();
@@ -70,6 +71,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                 var command = h.getCommand();
                 if (command == StompCommand.DISCONNECT || h.getMessageType() == SimpMessageType.HEARTBEAT)
                     return msg;
+                if (!frames.allow()) throw denied();
                 if (command == StompCommand.CONNECT || command == StompCommand.STOMP) {
                     String auth = h.getFirstNativeHeader("Authorization");
                     h.removeNativeHeader("Authorization");
