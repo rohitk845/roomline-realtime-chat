@@ -2,9 +2,15 @@
 
 A room-based chat application with a Java 21 backend and a responsive React client. Create an account, share a room name and exchange messages across browser sessions. MongoDB retains membership and conversation history.
 
+**[Open the live demo](https://roomline-rohitk845.onrender.com)** · [Try a two-person chat](#try-a-two-person-chat)
+
+The free server may take about a minute to wake up. Use a unique test password and fictional messages. Anyone who joins a room can read its history.
+
 ![Roomline desktop conversation](docs/desktop.png)
 
 [Sign-in screen](docs/login.png) · [Mobile conversation](docs/mobile.png) · [Authentication and API guide](docs/API.md) · [Review notes](docs/CHANGES.md)
+
+[Deployment guide and demo limits](docs/DEPLOY.md)
 
 ## Run locally on Windows
 
@@ -75,4 +81,4 @@ Keep credentials in the server process environment. The app does not automatical
 
 ## Scope
 
-The project uses a single Spring application and the in-process STOMP broker. Before exposing it publicly, use HTTPS/WSS, a restricted database account, rate limiting, monitoring and a secret manager. Add invitations if restricted rooms are needed. No refresh token, immediate server-side logout revocation, end-to-end encryption or guaranteed offline delivery is implemented.
+The project uses a single Spring application and the in-process STOMP broker. The demo includes shared request limits. Use HTTPS/WSS, a restricted database account, monitoring and managed secrets. Add invitations if restricted rooms are needed. No refresh token, immediate server-side logout revocation, end-to-end encryption or guaranteed offline delivery is implemented.
